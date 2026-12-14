@@ -1,0 +1,191 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="3_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="4_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="5_fire"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Spikes.tscn" id="6_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Magnet.tscn" id="7_magnet"]
+[ext_resource type="PackedScene" path="res://scenes/MovingPlatform.tscn" id="8_mplat"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ChainAxe.tscn" id="9_axe"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/SpringPad.tscn" id="10_spring"]
+[ext_resource type="PackedScene" path="res://scenes/WoodenPlatform.tscn" id="11_woodplat"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="12_goal"]
+
+[node name="Stage2" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "Flooded Ruins (Platforms, Chain Axe & Wood Stick)"
+starting_shape = 1
+starting_material = 0
+stage_width = 3560
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(90, 540)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, 360)
+block_size = Vector2(40, 720)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3580, 360)
+block_size = Vector2(40, 720)
+
+[node name="StartGround" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(160, 650)
+block_size = Vector2(320, 140)
+
+[node name="WaterBed" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(510, 695)
+block_size = Vector2(380, 50)
+
+[node name="MidGround" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(940, 650)
+block_size = Vector2(480, 140)
+
+[node name="IslandGround" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1980, 620)
+block_size = Vector2(440, 200)
+
+[node name="MidLedge" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2350, 560)
+block_size = Vector2(300, 320)
+
+[node name="ChasmFloor" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2710, 700)
+block_size = Vector2(420, 40)
+
+[node name="FarRuins" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3150, 600)
+block_size = Vector2(460, 240)
+
+[node name="WoodStickWall" parent="Geometry" instance=ExtResource("11_woodplat")]
+position = Vector2(3300, 260)
+block_size = Vector2(36, 180)
+
+[node name="GoalTower" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3470, 490)
+block_size = Vector2(180, 460)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="TreeSource" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(220, 580)
+trait_material = 1
+
+[node name="MetalPole" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(1855, 520)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="WaterCrossing" parent="Obstacles" instance=ExtResource("4_water")]
+position = Vector2(510, 625)
+area_size = Vector2(380, 90)
+
+[node name="FireSplitA" parent="Obstacles" instance=ExtResource("5_fire")]
+position = Vector2(825, 558)
+area_size = Vector2(160, 44)
+pulse_period = 3.2
+
+[node name="FireSplitB" parent="Obstacles" instance=ExtResource("5_fire")]
+position = Vector2(1070, 558)
+area_size = Vector2(150, 44)
+pulse_period = 3.2
+pulse_phase_offset = 1.6
+
+[node name="MovingPlatform1" parent="Obstacles" instance=ExtResource("8_mplat")]
+position = Vector2(1240, 550)
+move_offset = Vector2(115, 0)
+move_speed = 1.05
+platform_size = Vector2(130, 24)
+
+[node name="MovingPlatform2" parent="Obstacles" instance=ExtResource("8_mplat")]
+position = Vector2(1475, 520)
+move_offset = Vector2(0, -100)
+move_speed = 1.05
+platform_size = Vector2(115, 24)
+
+[node name="MovingPlatform3" parent="Obstacles" instance=ExtResource("8_mplat")]
+position = Vector2(1625, 495)
+move_offset = Vector2(85, 25)
+move_speed = 1.15
+platform_size = Vector2(110, 24)
+
+[node name="BridgeSpikes" parent="Obstacles" instance=ExtResource("6_spikes")]
+position = Vector2(2080, 504)
+area_size = Vector2(180, 32)
+
+[node name="LiftMagnet" parent="Obstacles" instance=ExtResource("7_magnet")]
+position = Vector2(2070, 330)
+move_offset = Vector2(165, 0)
+move_speed = 0.9
+pull_radius = 195.0
+
+[node name="ChasmSpikes" parent="Obstacles" instance=ExtResource("6_spikes")]
+position = Vector2(2710, 664)
+area_size = Vector2(400, 32)
+
+[node name="ChainAxe" parent="Obstacles" instance=ExtResource("9_axe")]
+position = Vector2(2650, 175)
+chain_length = 200.0
+swing_angle_deg = 52.0
+swing_speed = 2.0
+throw_velocity = Vector2(540, -540)
+
+[node name="SpringPad" parent="Obstacles" instance=ExtResource("10_spring")]
+position = Vector2(3140, 480)
+launch_velocity = Vector2(115, -870)
+pad_width = 72.0
+
+[node name="GoalFlag" parent="." instance=ExtResource("12_goal")]
+position = Vector2(3470, 260)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="TreeHint" type="Label" parent="Labels"]
+offset_left = 105.0
+offset_top = 415.0
+offset_right = 370.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.25, 0.42, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Hold [E]/[F] at Tree -> Absorb Wood"
+
+[node name="FireHint" type="Label" parent="Labels"]
+offset_left = 785.0
+offset_top = 465.0
+offset_right = 1140.0
+offset_bottom = 495.0
+theme_override_colors/font_color = Color(0.68, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "Pulsing Fire! Watch flare rhythm"
+
+[node name="PoleHint" type="Label" parent="Labels"]
+offset_left = 1755.0
+offset_top = 345.0
+offset_right = 2125.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(0.22, 0.24, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "Absorb Steel -> Orbit Magnet (WASD) & Space"
+
+[node name="AxeHint" type="Label" parent="Labels"]
+offset_left = 2475.0
+offset_top = 120.0
+offset_right = 2855.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.55, 0.16, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "Chain Axe: Grabs & Throws Steel!"
+
+[node name="SpringHint" type="Label" parent="Labels"]
+offset_left = 3015.0
+offset_top = 355.0
+offset_right = 3340.0
+offset_bottom = 385.0
+theme_override_colors/font_color = Color(0.55, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "Triangle [3] + Spring -> Stick to Wood!"

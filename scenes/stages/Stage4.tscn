@@ -1,0 +1,182 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="3_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/SpringPad.tscn" id="4_spring"]
+[ext_resource type="PackedScene" path="res://scenes/WoodenPlatform.tscn" id="5_woodplat"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/BreakableGlass.tscn" id="6_glass"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="7_fire"]
+[ext_resource type="PackedScene" path="res://scenes/MovingPlatform.tscn" id="8_mplat"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="9_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ElectricCircuit.tscn" id="10_circuit"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="11_goal"]
+
+[node name="Stage4" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "Glass Tower (Vertical Climb)"
+starting_shape = 0
+starting_material = 1
+stage_left = 0
+stage_top = -1320
+stage_width = 1280
+stage_height = 720
+fall_death_y = 820.0
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(180, 610)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, -300)
+block_size = Vector2(40, 2040)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1300, -300)
+block_size = Vector2(40, 2040)
+
+[node name="StartFloor" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(640, 690)
+block_size = Vector2(1280, 60)
+
+[node name="WoodStickWall1" parent="Geometry" instance=ExtResource("5_woodplat")]
+position = Vector2(520, 440)
+block_size = Vector2(36, 200)
+
+[node name="Ledge1" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(940, 346)
+block_size = Vector2(680, 32)
+
+[node name="Ledge2Left" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(470, 74)
+block_size = Vector2(940, 28)
+
+[node name="Ledge2Right" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1230, 74)
+block_size = Vector2(100, 28)
+
+[node name="Ledge3A" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(500, -304)
+block_size = Vector2(340, 32)
+
+[node name="WaterBed3" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(835, -245)
+block_size = Vector2(330, 30)
+
+[node name="Ledge3B" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1140, -304)
+block_size = Vector2(280, 32)
+
+[node name="WoodStickWall2" parent="Geometry" instance=ExtResource("5_woodplat")]
+position = Vector2(960, -560)
+block_size = Vector2(36, 190)
+
+[node name="Ledge4" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(520, -664)
+block_size = Vector2(760, 32)
+
+[node name="SummitLeft" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(130, -1004)
+block_size = Vector2(140, 32)
+
+[node name="SummitGoal" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(740, -1004)
+block_size = Vector2(640, 32)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="MetalPole1" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(720, 330)
+trait_material = 0
+
+[node name="RubberTire" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(430, -320)
+trait_material = 2
+
+[node name="MetalPole2" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(760, -680)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="SpringPad1" parent="Obstacles" instance=ExtResource("4_spring")]
+position = Vector2(340, 660)
+launch_velocity = Vector2(105, -880)
+pad_width = 72.0
+
+[node name="SpringPad2" parent="Obstacles" instance=ExtResource("4_spring")]
+position = Vector2(1060, 330)
+launch_velocity = Vector2(0, -960)
+pad_width = 72.0
+
+[node name="BreakableGlass1" parent="Obstacles" instance=ExtResource("6_glass")]
+position = Vector2(1060, 74)
+block_size = Vector2(240, 28)
+
+[node name="PulsingFire" parent="Obstacles" instance=ExtResource("7_fire")]
+position = Vector2(660, 38)
+area_size = Vector2(120, 44)
+pulse_period = 3.2
+
+[node name="MovingPlatV" parent="Obstacles" instance=ExtResource("8_mplat")]
+position = Vector2(210, -50)
+move_offset = Vector2(0, -230)
+move_speed = 0.8
+platform_size = Vector2(135, 24)
+
+[node name="WaterPool3" parent="Obstacles" instance=ExtResource("9_water")]
+position = Vector2(835, -290)
+area_size = Vector2(330, 60)
+
+[node name="SpringPad3" parent="Obstacles" instance=ExtResource("4_spring")]
+position = Vector2(1140, -320)
+launch_velocity = Vector2(-115, -900)
+pad_width = 72.0
+
+[node name="ElectricCircuit" parent="Obstacles" instance=ExtResource("10_circuit")]
+position = Vector2(520, -694)
+terminal_size = Vector2(110, 28)
+gate_offset = Vector2(-180, -76)
+gate_size = Vector2(26, 160)
+
+[node name="SpringPad4" parent="Obstacles" instance=ExtResource("4_spring")]
+position = Vector2(260, -680)
+launch_velocity = Vector2(45, -970)
+pad_width = 72.0
+
+[node name="BreakableGlass2" parent="Obstacles" instance=ExtResource("6_glass")]
+position = Vector2(310, -1004)
+block_size = Vector2(220, 28)
+
+[node name="GoalFlag" parent="." instance=ExtResource("11_goal")]
+position = Vector2(880, -1020)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="ClimbHint" type="Label" parent="Labels"]
+offset_left = 180.0
+offset_top = 485.0
+offset_right = 510.0
+offset_bottom = 515.0
+theme_override_colors/font_color = Color(0.22, 0.24, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "Vertical Climb! Triangle [3] + Spring -> Stick!"
+
+[node name="GlassHint1" type="Label" parent="Labels"]
+offset_left = 835.0
+offset_top = 190.0
+offset_right = 1230.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.14, 0.36, 0.52, 1)
+theme_override_font_sizes/font_size = 15
+text = "Absorb Steel + Spring -> Smash Glass Ceiling!"
+
+[node name="GlassHint2" type="Label" parent="Labels"]
+offset_left = 175.0
+offset_top = -890.0
+offset_right = 530.0
+offset_bottom = -860.0
+theme_override_colors/font_color = Color(0.14, 0.36, 0.52, 1)
+theme_override_font_sizes/font_size = 15
+text = "Short-Circuit Gate -> Smash Final Glass to Summit!"

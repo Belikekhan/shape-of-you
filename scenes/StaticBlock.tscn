@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/static_block.gd" id="1_block"]
+
+[node name="StaticBlock" type="StaticBody2D" unique_id=599468794]
+script = ExtResource("1_block")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851243433]

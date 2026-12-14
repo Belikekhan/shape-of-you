@@ -1,0 +1,159 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/parallax_backdrop.gd" id="3_parallax"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("3_parallax")
+
+[node name="StageContainer" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 1264.0
+offset_bottom = 58.0
+theme_override_constants/separation = 10
+
+[node name="StageBadge" type="PanelContainer" parent="HUD/TopBar"]
+layout_mode = 2
+
+[node name="StageLabel" type="Label" parent="HUD/TopBar/StageBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Stage 1/3"
+
+[node name="ShapeBadge" type="PanelContainer" parent="HUD/TopBar"]
+layout_mode = 2
+
+[node name="ShapeLabel" type="Label" parent="HUD/TopBar/ShapeBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Shape: Sphere"
+
+[node name="MaterialPill" type="PanelContainer" parent="HUD/TopBar"]
+layout_mode = 2
+
+[node name="MaterialLabel" type="Label" parent="HUD/TopBar/MaterialPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Material: Steel"
+
+[node name="Spacer" type="Control" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetButton" type="Button" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Reset (R)"
+
+[node name="MenuButton" type="Button" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Menu"
+
+[node name="ControlsPill" type="PanelContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -46.0
+offset_right = 810.0
+offset_bottom = -12.0
+grow_vertical = 0
+
+[node name="ControlsLabel" type="Label" parent="HUD/ControlsPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.37, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "Controls"
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 74.0
+offset_right = 300.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.15, 0.18, 0.24, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+text = ""
+
+[node name="StageClearPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -105.0
+offset_right = 220.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/StageClearPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ClearTitle" type="Label" parent="HUD/StageClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+text = "Stage Clear!"
+
+[node name="ClearSubtitle" type="Label" parent="HUD/StageClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.40, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "The Forge"
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/StageClearPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="NextStageButton" type="Button" parent="HUD/StageClearPanel/VBox/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Next Stage"
+
+[node name="ReplayButton" type="Button" parent="HUD/StageClearPanel/VBox/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Replay"
+
+[node name="ClearMenuButton" type="Button" parent="HUD/StageClearPanel/VBox/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Menu"
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.97, 0.96, 0.94, 1)

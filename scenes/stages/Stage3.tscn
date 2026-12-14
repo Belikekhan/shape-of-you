@@ -1,0 +1,191 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="3_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="4_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Spikes.tscn" id="5_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="6_fire"]
+[ext_resource type="PackedScene" path="res://scenes/MovingPlatform.tscn" id="7_mplat"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ElectricCircuit.tscn" id="8_circuit"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ChainAxe.tscn" id="9_axe"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/SpringPad.tscn" id="10_spring"]
+[ext_resource type="PackedScene" path="res://scenes/WoodenPlatform.tscn" id="11_woodplat"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="12_goal"]
+
+[node name="Stage3" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "The Gauntlet (All Mechanics Finale)"
+starting_shape = 2
+starting_material = 1
+stage_width = 3720
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(90, 540)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, 360)
+block_size = Vector2(40, 720)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3740, 360)
+block_size = Vector2(40, 720)
+
+[node name="StartGround" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(150, 650)
+block_size = Vector2(300, 140)
+
+[node name="WaterBed1" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(480, 695)
+block_size = Vector2(360, 50)
+
+[node name="MainGround" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1400, 650)
+block_size = Vector2(1480, 140)
+
+[node name="SpikePedestal" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1070, 530)
+block_size = Vector2(96, 100)
+
+[node name="WaterBed2" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2230, 695)
+block_size = Vector2(180, 50)
+
+[node name="HighBank" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2560, 585)
+block_size = Vector2(480, 270)
+
+[node name="FinalPitFloor" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3000, 700)
+block_size = Vector2(400, 40)
+
+[node name="FinalLanding" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3375, 610)
+block_size = Vector2(390, 220)
+
+[node name="WoodStickWall" parent="Geometry" instance=ExtResource("11_woodplat")]
+position = Vector2(3505, 265)
+block_size = Vector2(36, 190)
+
+[node name="GoalCrown" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3640, 490)
+block_size = Vector2(160, 460)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="RubberTire" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(790, 580)
+trait_material = 2
+
+[node name="MetalPole" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(2415, 450)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="WaterCrossing1" parent="Obstacles" instance=ExtResource("4_water")]
+position = Vector2(480, 625)
+area_size = Vector2(360, 90)
+
+[node name="TallSpikes" parent="Obstacles" instance=ExtResource("5_spikes")]
+position = Vector2(1070, 460)
+area_size = Vector2(92, 40)
+
+[node name="PulsingFire1" parent="Obstacles" instance=ExtResource("6_fire")]
+position = Vector2(1320, 558)
+area_size = Vector2(130, 44)
+pulse_period = 3.2
+
+[node name="SpikePitFloor" parent="Obstacles" instance=ExtResource("5_spikes")]
+position = Vector2(1740, 564)
+area_size = Vector2(220, 32)
+
+[node name="SkyPlatform" parent="Obstacles" instance=ExtResource("7_mplat")]
+position = Vector2(1660, 470)
+move_offset = Vector2(140, 0)
+move_speed = 1.1
+platform_size = Vector2(115, 24)
+
+[node name="PulsingFire2" parent="Obstacles" instance=ExtResource("6_fire")]
+position = Vector2(1980, 558)
+area_size = Vector2(125, 44)
+pulse_period = 2.8
+pulse_phase_offset = 1.2
+
+[node name="WaterCrossing2" parent="Obstacles" instance=ExtResource("4_water")]
+position = Vector2(2230, 625)
+area_size = Vector2(180, 90)
+
+[node name="FinalCircuit" parent="Obstacles" instance=ExtResource("8_circuit")]
+position = Vector2(2585, 436)
+terminal_size = Vector2(110, 28)
+gate_offset = Vector2(170, -76)
+gate_size = Vector2(26, 160)
+
+[node name="FinalPitSpikes" parent="Obstacles" instance=ExtResource("5_spikes")]
+position = Vector2(3000, 664)
+area_size = Vector2(380, 32)
+
+[node name="ChainAxe" parent="Obstacles" instance=ExtResource("9_axe")]
+position = Vector2(2925, 215)
+chain_length = 210.0
+swing_angle_deg = 52.0
+swing_speed = 2.1
+throw_velocity = Vector2(540, -540)
+
+[node name="SpringPad" parent="Obstacles" instance=ExtResource("10_spring")]
+position = Vector2(3350, 500)
+launch_velocity = Vector2(115, -880)
+pad_width = 72.0
+
+[node name="GoalFlag" parent="." instance=ExtResource("12_goal")]
+position = Vector2(3635, 260)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="WaterHint" type="Label" parent="Labels"]
+offset_left = 365.0
+offset_top = 495.0
+offset_right = 605.0
+offset_bottom = 525.0
+theme_override_colors/font_color = Color(0.15, 0.35, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "Float across as Wood"
+
+[node name="TireHint" type="Label" parent="Labels"]
+offset_left = 685.0
+offset_top = 420.0
+offset_right = 935.0
+offset_bottom = 450.0
+theme_override_colors/font_color = Color(0.68, 0.16, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "Hold [E]/[F] at Tire -> Absorb Rubber!"
+
+[node name="FireHint" type="Label" parent="Labels"]
+offset_left = 1230.0
+offset_top = 455.0
+offset_right = 1515.0
+offset_bottom = 485.0
+theme_override_colors/font_color = Color(0.68, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "Still Pulsing Fire: Time jump on low!"
+
+[node name="CircuitHint" type="Label" parent="Labels"]
+offset_left = 2360.0
+offset_top = 290.0
+offset_right = 2765.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.06, 0.42, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+text = "Steel -> Short-Circuit Gate & Ride Chain Axe!"
+
+[node name="SpringHint" type="Label" parent="Labels"]
+offset_left = 3220.0
+offset_top = 370.0
+offset_right = 3530.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(0.55, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "Triangle [3] + Spring -> Stick & Goal!"

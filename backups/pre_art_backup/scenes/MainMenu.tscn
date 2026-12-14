@@ -1,0 +1,132 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/parallax_backdrop.gd" id="2_parallax"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("2_parallax")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MenuCard" type="PanelContainer" parent="Center/VBox"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="Center/VBox/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Center/VBox/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+text = "MATTER & FORM"
+
+[node name="SubtitleLabel" type="Label" parent="Center/VBox/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.40, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "Shapes & Materials 2D Puzzle Platformer"
+
+[node name="MenuButtons" type="VBoxContainer" parent="Center/VBox/MenuCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayButton" type="Button" parent="Center/VBox/MenuCard/CardVBox/MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Play"
+
+[node name="StageSelectButton" type="Button" parent="Center/VBox/MenuCard/CardVBox/MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stage Select"
+
+[node name="ControlsButton" type="Button" parent="Center/VBox/MenuCard/CardVBox/MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Controls"
+
+[node name="StageSelectPanel" type="PanelContainer" parent="Center/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/VBox/StageSelectPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/VBox/StageSelectPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "Choose a Stage"
+
+[node name="StagesRow" type="HBoxContainer" parent="Center/VBox/StageSelectPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Stage1Button" type="Button" parent="Center/VBox/StageSelectPanel/VBox/StagesRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "1. The Forge"
+
+[node name="Stage2Button" type="Button" parent="Center/VBox/StageSelectPanel/VBox/StagesRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "2. Flooded Ruins"
+
+[node name="Stage3Button" type="Button" parent="Center/VBox/StageSelectPanel/VBox/StagesRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "3. The Gauntlet"
+
+[node name="ControlsPanel" type="PanelContainer" parent="Center/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="ControlsText" type="Label" parent="Center/VBox/ControlsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.25, 0.32, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "Move: A/D or Arrows   |   Jump / Launch: Space or W
+Shapes: [1] Sphere   [2] Square   [3] Triangle (sticks to Wood)
+Absorb Material: Hold [E]/[F] (2s) near Tree, Pole, or Tire
+Test Material Keys: [4] Steel   [5] Wood   [6] Rubber   [Q] Cycle
+Restart: R   |   Menu: Esc"
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.97, 0.96, 0.94, 1)

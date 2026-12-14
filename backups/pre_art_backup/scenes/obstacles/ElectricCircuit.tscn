@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/electric_circuit.gd" id="1_circuit"]
+
+[node name="ElectricCircuit" type="Node2D"]
+script = ExtResource("1_circuit")
+
+[node name="TerminalArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TerminalArea"]
+
+[node name="GateBody" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateBody"]
+
+[node name="GateHazardArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateHazardArea"]

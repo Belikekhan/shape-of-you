@@ -1,0 +1,175 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/SlopePlatform.tscn" id="3_slope"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="4_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/BreakableGlass.tscn" id="5_glass"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="6_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="7_fire"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Spikes.tscn" id="8_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/WoodenPlatform.tscn" id="9_woodplat"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ElectricCircuit.tscn" id="10_circuit"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="11_goal"]
+
+[node name="Stage6" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "The Deep Drop (Top to Bottom)"
+starting_shape = 1
+starting_material = 0
+stage_left = 0
+stage_top = 0
+stage_width = 1280
+stage_height = 2460
+fall_death_y = 2580.0
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(120, 100)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, 1230)
+block_size = Vector2(40, 2460)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1300, 1230)
+block_size = Vector2(40, 2460)
+
+[node name="TopRoof" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(320, 156)
+block_size = Vector2(640, 32)
+
+[node name="SlopeDrop1" parent="Geometry" instance=ExtResource("3_slope")]
+position = Vector2(760, 340)
+platform_size = Vector2(340, 30)
+slope_angle_deg = 18.0
+
+[node name="WaterBed1" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(280, 550)
+block_size = Vector2(340, 30)
+
+[node name="Floor2" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(960, 556)
+block_size = Vector2(560, 32)
+
+[node name="Floor3" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(640, 896)
+block_size = Vector2(800, 32)
+
+[node name="WaterBed2" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(460, 1325)
+block_size = Vector2(600, 30)
+
+[node name="MidShelf4" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(990, 1236)
+block_size = Vector2(460, 32)
+
+[node name="SlopeDrop2" parent="Geometry" instance=ExtResource("3_slope")]
+position = Vector2(560, 1490)
+platform_size = Vector2(320, 30)
+slope_angle_deg = -18.0
+
+[node name="Shelf5" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(880, 1556)
+block_size = Vector2(280, 32)
+
+[node name="WoodStickWall" parent="Geometry" instance=ExtResource("9_woodplat")]
+position = Vector2(220, 1680)
+block_size = Vector2(36, 180)
+
+[node name="BottomShelf" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(640, 1896)
+block_size = Vector2(700, 32)
+
+[node name="SanctuaryFloor" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(640, 2340)
+block_size = Vector2(1280, 40)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="TreeSource" parent="Sources" instance=ExtResource("4_source")]
+position = Vector2(440, 880)
+trait_material = 1
+
+[node name="RubberTire" parent="Sources" instance=ExtResource("4_source")]
+position = Vector2(960, 1220)
+trait_material = 2
+
+[node name="MetalPole" parent="Sources" instance=ExtResource("4_source")]
+position = Vector2(440, 1880)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="WaterPool1" parent="Obstacles" instance=ExtResource("6_water")]
+position = Vector2(280, 495)
+area_size = Vector2(340, 80)
+
+[node name="BreakableGlassFloor1" parent="Obstacles" instance=ExtResource("5_glass")]
+position = Vector2(550, 556)
+block_size = Vector2(260, 28)
+
+[node name="WaterPool2" parent="Obstacles" instance=ExtResource("6_water")]
+position = Vector2(460, 1265)
+area_size = Vector2(600, 90)
+
+[node name="PulsingFire" parent="Obstacles" instance=ExtResource("7_fire")]
+position = Vector2(880, 1518)
+area_size = Vector2(140, 44)
+pulse_period = 3.0
+
+[node name="PitSpikes" parent="Obstacles" instance=ExtResource("8_spikes")]
+position = Vector2(200, 2304)
+area_size = Vector2(240, 32)
+
+[node name="ElectricCircuit" parent="Obstacles" instance=ExtResource("10_circuit")]
+position = Vector2(680, 1866)
+terminal_size = Vector2(110, 28)
+gate_offset = Vector2(180, -76)
+gate_size = Vector2(26, 160)
+
+[node name="BreakableGlassFloor2" parent="Obstacles" instance=ExtResource("5_glass")]
+position = Vector2(1100, 1896)
+block_size = Vector2(220, 28)
+
+[node name="GoalFlag" parent="." instance=ExtResource("11_goal")]
+position = Vector2(640, 2320)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="DropHint1" type="Label" parent="Labels"]
+offset_left = 110.0
+offset_top = 60.0
+offset_right = 560.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.22, 0.24, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "Top-to-Bottom Descent! Ride Slope over Water"
+
+[node name="GlassHint1" type="Label" parent="Labels"]
+offset_left = 415.0
+offset_top = 465.0
+offset_right = 765.0
+offset_bottom = 495.0
+theme_override_colors/font_color = Color(0.14, 0.36, 0.52, 1)
+theme_override_font_sizes/font_size = 15
+text = "High Jump as Steel -> Smash Glass Floor!"
+
+[node name="WoodHint" type="Label" parent="Labels"]
+offset_left = 340.0
+offset_top = 755.0
+offset_right = 735.0
+offset_bottom = 785.0
+theme_override_colors/font_color = Color(0.25, 0.42, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "Absorb Wood -> Drop Left onto Water Cushion!"
+
+[node name="FinalHint" type="Label" parent="Labels"]
+offset_left = 540.0
+offset_top = 1745.0
+offset_right = 980.0
+offset_bottom = 1775.0
+theme_override_colors/font_color = Color(0.06, 0.42, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+text = "Steel -> Short-Circuit Gate & Smash Final Glass!"

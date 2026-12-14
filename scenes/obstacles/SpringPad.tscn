@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/spring_pad.gd" id="1_spring"]
+
+[node name="SpringPad" type="Area2D" unique_id=1919251147]
+script = ExtResource("1_spring")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=191547610]

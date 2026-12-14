@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/spikes.gd" id="1_spikes"]
+
+[node name="Spikes" type="Area2D" unique_id=1367151531]
+script = ExtResource("1_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1177692139]

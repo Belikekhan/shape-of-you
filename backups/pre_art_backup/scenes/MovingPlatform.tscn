@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="1_plat"]
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=343503861]
+script = ExtResource("1_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2101383768]

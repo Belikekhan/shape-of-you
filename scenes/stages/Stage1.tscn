@@ -1,0 +1,165 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="3_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Magnet.tscn" id="4_magnet"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="5_fire"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Spikes.tscn" id="6_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="7_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ElectricCircuit.tscn" id="8_circuit"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/SpringPad.tscn" id="9_spring"]
+[ext_resource type="PackedScene" path="res://scenes/WoodenPlatform.tscn" id="10_woodplat"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="11_goal"]
+
+[node name="Stage1" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "The Forge (Steel, Circuits & Spring)"
+starting_shape = 0
+starting_material = 1
+stage_width = 3360
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(90, 540)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, 360)
+block_size = Vector2(40, 720)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3380, 360)
+block_size = Vector2(40, 720)
+
+[node name="GroundA" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(540, 650)
+block_size = Vector2(1080, 140)
+
+[node name="WaterBed1" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1170, 705)
+block_size = Vector2(180, 30)
+
+[node name="GroundB" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1440, 650)
+block_size = Vector2(360, 140)
+
+[node name="WaterBed2" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1770, 705)
+block_size = Vector2(300, 30)
+
+[node name="MidForge" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2460, 650)
+block_size = Vector2(1080, 140)
+
+[node name="WoodStickWall" parent="Geometry" instance=ExtResource("10_woodplat")]
+position = Vector2(2860, 315)
+block_size = Vector2(36, 200)
+
+[node name="GoalPlatform" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3180, 550)
+block_size = Vector2(360, 340)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="MetalPole1" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(270, 580)
+trait_material = 0
+
+[node name="RubberTire" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(1480, 580)
+trait_material = 2
+
+[node name="MetalPole2" parent="Sources" instance=ExtResource("3_source")]
+position = Vector2(2150, 580)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="FireGauntlet" parent="Obstacles" instance=ExtResource("5_fire")]
+position = Vector2(530, 558)
+area_size = Vector2(160, 44)
+pulse_period = 3.4
+
+[node name="SpikesGauntlet" parent="Obstacles" instance=ExtResource("6_spikes")]
+position = Vector2(730, 564)
+area_size = Vector2(130, 32)
+
+[node name="MovingMagnet" parent="Obstacles" instance=ExtResource("4_magnet")]
+position = Vector2(960, 425)
+move_offset = Vector2(310, 0)
+move_speed = 0.85
+pull_radius = 175.0
+
+[node name="WaterGap1" parent="Obstacles" instance=ExtResource("7_water")]
+position = Vector2(1170, 635)
+area_size = Vector2(180, 110)
+
+[node name="WaterCrossing2" parent="Obstacles" instance=ExtResource("7_water")]
+position = Vector2(1770, 635)
+area_size = Vector2(300, 110)
+
+[node name="BridgeSpikes" parent="Obstacles" instance=ExtResource("6_spikes")]
+position = Vector2(1985, 564)
+area_size = Vector2(86, 32)
+
+[node name="ElectricCircuit" parent="Obstacles" instance=ExtResource("8_circuit")]
+position = Vector2(2330, 566)
+terminal_size = Vector2(110, 28)
+gate_offset = Vector2(195, -76)
+gate_size = Vector2(26, 160)
+
+[node name="SpringPad" parent="Obstacles" instance=ExtResource("9_spring")]
+position = Vector2(2680, 580)
+launch_velocity = Vector2(130, -920)
+pad_width = 72.0
+
+[node name="GoalFlag" parent="." instance=ExtResource("11_goal")]
+position = Vector2(3230, 380)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="PoleHint" type="Label" parent="Labels"]
+offset_left = 155.0
+offset_top = 415.0
+offset_right = 415.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.22, 0.24, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "Hold [E]/[F] at Metal Pole -> Steel"
+
+[node name="MagnetHint" type="Label" parent="Labels"]
+offset_left = 885.0
+offset_top = 285.0
+offset_right = 1295.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.18, 0.25, 0.36, 1)
+theme_override_font_sizes/font_size = 15
+text = "Steer around Magnet (WASD) | Space: Launch"
+
+[node name="TireHint" type="Label" parent="Labels"]
+offset_left = 1365.0
+offset_top = 415.0
+offset_right = 1645.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.68, 0.16, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "Absorb Rubber -> Float & Jump Spikes"
+
+[node name="CircuitHint" type="Label" parent="Labels"]
+offset_left = 2195.0
+offset_top = 415.0
+offset_right = 2560.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.06, 0.42, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+text = "Absorb Steel -> Short-Circuit Wire Pool!"
+
+[node name="SpringHint" type="Label" parent="Labels"]
+offset_left = 2595.0
+offset_top = 415.0
+offset_right = 2925.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.55, 0.25, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "Switch to Triangle [3] + Spring -> Stick to Wood!"

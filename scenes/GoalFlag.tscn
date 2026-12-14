@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/goal_flag.gd" id="1_goal"]
+
+[node name="GoalFlag" type="Area2D" unique_id=1527173760]
+script = ExtResource("1_goal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=109141452]
+
+[node name="GoalParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -56)
+emitting = false
+amount = 24
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, 320)
+initial_velocity_min = 120.0
+initial_velocity_max = 260.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(0.16, 0.62, 0.56, 1)

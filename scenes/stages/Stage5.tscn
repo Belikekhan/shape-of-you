@@ -1,0 +1,144 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/StaticBlock.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/SlopePlatform.tscn" id="3_slope"]
+[ext_resource type="PackedScene" path="res://scenes/TraitSource.tscn" id="4_source"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/BreakableGlass.tscn" id="5_glass"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/WaterPool.tscn" id="6_water"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Fire.tscn" id="7_fire"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/Spikes.tscn" id="8_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/ChainAxe.tscn" id="9_axe"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="10_goal"]
+
+[node name="Stage5" type="Node2D"]
+script = ExtResource("1_stage")
+stage_title = "Tilted Gravity (Slopes & Momentum)"
+starting_shape = 0
+starting_material = 0
+stage_left = 0
+stage_top = 0
+stage_width = 3200
+stage_height = 1080
+fall_death_y = 1180.0
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(100, 170)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(-20, 540)
+block_size = Vector2(40, 1080)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3220, 540)
+block_size = Vector2(40, 1080)
+
+[node name="StartLedge" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(160, 290)
+block_size = Vector2(320, 140)
+
+[node name="SlopeDown1" parent="Geometry" instance=ExtResource("3_slope")]
+position = Vector2(590, 330)
+platform_size = Vector2(580, 34)
+slope_angle_deg = 22.0
+
+[node name="MidPlat1" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1117, 510)
+block_size = Vector2(525, 140)
+
+[node name="SlopeDown2" parent="Geometry" instance=ExtResource("3_slope")]
+position = Vector2(1510, 520)
+platform_size = Vector2(300, 32)
+slope_angle_deg = 24.0
+
+[node name="WaterBed" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(1860, 740)
+block_size = Vector2(460, 40)
+
+[node name="MidPlat2" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2225, 700)
+block_size = Vector2(270, 140)
+
+[node name="SlopeUp3" parent="Geometry" instance=ExtResource("3_slope")]
+position = Vector2(2530, 540)
+platform_size = Vector2(380, 34)
+slope_angle_deg = -24.0
+
+[node name="UpperPlat" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(2790, 530)
+block_size = Vector2(180, 140)
+
+[node name="GoalLedge" parent="Geometry" instance=ExtResource("2_block")]
+position = Vector2(3090, 530)
+block_size = Vector2(220, 140)
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="RubberTire" parent="Sources" instance=ExtResource("4_source")]
+position = Vector2(1160, 440)
+trait_material = 2
+
+[node name="MetalPole" parent="Sources" instance=ExtResource("4_source")]
+position = Vector2(2210, 630)
+trait_material = 0
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="SlopeSpikes" parent="Obstacles" instance=ExtResource("8_spikes")]
+position = Vector2(590, 298)
+rotation_degrees = 22.0
+area_size = Vector2(84, 28)
+
+[node name="BreakableGlassWall" parent="Obstacles" instance=ExtResource("5_glass")]
+position = Vector2(960, 375)
+block_size = Vector2(28, 130)
+
+[node name="WaterPool" parent="Obstacles" instance=ExtResource("6_water")]
+position = Vector2(1860, 675)
+area_size = Vector2(460, 90)
+
+[node name="SlopeFire" parent="Obstacles" instance=ExtResource("7_fire")]
+position = Vector2(1290, 418)
+area_size = Vector2(95, 44)
+pulse_period = 3.0
+
+[node name="ChainAxe" parent="Obstacles" instance=ExtResource("9_axe")]
+position = Vector2(2920, 210)
+chain_length = 215.0
+swing_angle_deg = 52.0
+swing_speed = 2.05
+throw_velocity = Vector2(360, -500)
+
+[node name="GoalFlag" parent="." instance=ExtResource("10_goal")]
+position = Vector2(3095, 460)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="SlopeHint1" type="Label" parent="Labels"]
+offset_left = 340.0
+offset_top = 145.0
+offset_right = 760.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.14, 0.36, 0.52, 1)
+theme_override_font_sizes/font_size = 15
+text = "Roll downhill as Steel Sphere -> Smash Glass Wall!"
+
+[node name="SlopeHint2" type="Label" parent="Labels"]
+offset_left = 1365.0
+offset_top = 345.0
+offset_right = 1755.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(0.68, 0.16, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "Bounce off tilted ramp as Rubber over Water!"
+
+[node name="SlopeHint3" type="Label" parent="Labels"]
+offset_left = 2295.0
+offset_top = 405.0
+offset_right = 2720.0
+offset_bottom = 435.0
+theme_override_colors/font_color = Color(0.22, 0.24, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "Switch to Square [2] to grip uphill -> Ride Axe!"

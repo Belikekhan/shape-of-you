@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/magnet.gd" id="1_magnet"]
+
+[node name="Magnet" type="Area2D" unique_id=934329016]
+script = ExtResource("1_magnet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944987851]
